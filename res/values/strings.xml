@@ -834,6 +834,13 @@
     <string name="power_menu_devicecontrols_title">Device controls</string>
     <string name="power_menu_emergency_affordance_enabled">Emergency affordance is enabled</string>
 
+    <!-- Shade style -->
+    <string name="shade_color_style_title">Shade style</string>
+    <string name="shade_color_style_summary">Choose how the notification shade and lock screen bouncer look</string>
+    <string name="shade_color_style_aosp">Stock Android colors</string>
+    <string name="shade_color_style_glass">Clear, frosted panel that lets your wallpaper show through</string>
+    <string name="shade_color_style_tinted">Panel tinted with your accent color, with or without blur</string>
+
     <!-- Gradient styles -->
     <string name="gradient_settings_title">Gradients customization</string>
     <string name="gradient_settings_summary">Apply gradient colors to various system elements</string>

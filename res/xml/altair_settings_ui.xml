@@ -102,6 +102,16 @@
             android:summary="@string/show_clipboard_overlay_summary"
             android:defaultValue="true" />
 
+        <!-- Shade style -->
+        <com.lineage.support.preferences.SecureSettingListPreference
+            android:key="shade_color_style"
+            android:title="@string/shade_color_style_title"
+            android:summary="@string/shade_color_style_summary"
+            android:dialogTitle="@string/shade_color_style_title"
+            android:entries="@array/shade_color_style_entries"
+            android:entryValues="@array/shade_color_style_values"
+            android:defaultValue="0" />
+
         <!-- Gradient Customization -->
         <Preference
             android:key="gradient_settings"

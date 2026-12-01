@@ -768,6 +768,19 @@
         <item>2</item>
     </string-array>
 
+    <!-- Shade style -->
+    <string-array name="shade_color_style_entries">
+        <item>@string/shade_color_style_aosp</item>
+        <item>@string/shade_color_style_glass</item>
+        <item>@string/shade_color_style_tinted</item>
+    </string-array>
+
+    <string-array name="shade_color_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
     <!-- Gradient customization -->
     <string-array name="custom_gradient_color_mode_entries" translatable="false">
         <item>@string/custom_gradient_color_mode_auto</item>
