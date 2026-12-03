@@ -17,6 +17,12 @@
         android:entryValues="@array/qs_quick_pulldown_values"
         android:defaultValue="0" />
 
+    <!-- Shade layout -->
+    <Preference
+        android:key="shade_layout"
+        android:title="@string/shade_layout_title"
+        android:fragment="com.altair.settings.fragments.quicksettings.ShadeLayoutSettings" />
+
     <!-- Quick Settings tiles layout -->
     <PreferenceCategory
         android:key="qs_layout_category"

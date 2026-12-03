@@ -20,6 +20,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.SwitchPreferenceCompat;
 
+import com.altair.settings.fragments.quicksettings.ShadeLayoutSettings;
 import com.altair.settings.utils.DeviceUtils;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
@@ -53,6 +54,7 @@ public class AltairSettingsQS extends DashboardFragment implements
     private static final String KEY_QS_TILE_SHAPE = "qs_tile_shape";
     private static final String KEY_QS_TILE_ICON_SHAPE = "qs_tile_icon_shape";
     private static final String KEY_QS_TILE_LABEL_HIDE = "qs_tile_label_hide";
+    private static final String KEY_SHADE_LAYOUT = "shade_layout";
 
     private static final int PULLDOWN_DIR_NONE = 0;
     private static final int PULLDOWN_DIR_RIGHT = 1;
@@ -69,6 +71,7 @@ public class AltairSettingsQS extends DashboardFragment implements
     private Preference mQsTileShape;
     private Preference mQsTileIconShape;
     private SwitchPreferenceCompat mQsTileLabelHide;
+    private Preference mShadeLayout;
 
     @Override
     protected int getPreferenceScreenResId() {
@@ -91,6 +94,11 @@ public class AltairSettingsQS extends DashboardFragment implements
         mQuickPulldown = findPreference(KEY_QUICK_PULLDOWN);
         mQuickPulldown.setOnPreferenceChangeListener(this);
         updateQuickPulldownSummary(mQuickPulldown.getIntValue(0));
+        if (Settings.System.getIntForUser(mContext.getContentResolver(),
+                Settings.System.QS_DUAL_SHADE, 0, UserHandle.USER_CURRENT) != 0) {
+            mQuickPulldown.setEnabled(false);
+            mQuickPulldown.setSummary(R.string.shade_layout_quick_pulldown_unavailable);
+        }
 
         mShowBrightnessSlider = findPreference(KEY_SHOW_BRIGHTNESS_SLIDER);
         mShowBrightnessSlider.setOnPreferenceChangeListener(this);
@@ -126,6 +134,8 @@ public class AltairSettingsQS extends DashboardFragment implements
         int panelStyle = Settings.System.getIntForUser(resolver,
                 Settings.System.QS_PANEL_STYLE, 0, UserHandle.USER_CURRENT);
         updatePanelStylePrefs(panelStyle);
+
+        mShadeLayout = findPreference(KEY_SHADE_LAYOUT);
     }
 
     private void updatePanelStylePrefs(int panelStyle) {
@@ -160,6 +170,10 @@ public class AltairSettingsQS extends DashboardFragment implements
         if (getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) {
             mQuickPulldown.setEntries(R.array.qs_quick_pulldown_entries_rtl);
         }
+        boolean split = Settings.System.getIntForUser(getContext().getContentResolver(),
+                Settings.System.QS_DUAL_SHADE, 0, UserHandle.USER_CURRENT) != 0;
+        mShadeLayout.setSummary(split ? R.string.shade_layout_split
+                : R.string.shade_layout_combined);
     }
 
     @Override
