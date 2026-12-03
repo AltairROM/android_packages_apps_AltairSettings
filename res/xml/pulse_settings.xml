@@ -12,9 +12,14 @@
 
     <lineageos.preference.SecureSettingMainSwitchPreference
         android:key="lockscreen_pulse_enabled"
-        android:title="@string/pulse_settings_title"
-        android:summary="@string/pulse_settings_summary"
-        android:defaultValue="false" />
+        android:title="@string/enable" />
+
+    <com.lineage.support.preferences.SecureSettingSwitchPreference
+        android:key="ambient_pulse_enabled"
+        android:title="@string/ambient_pulse_enabled_title"
+        android:summary="@string/ambient_pulse_enabled_summary"
+        android:defaultValue="true"
+        android:dependency="lockscreen_pulse_enabled" />
 
     <com.lineage.support.preferences.SecureSettingListPreference
         android:key="pulse_bass_haptics"
@@ -24,13 +29,6 @@
         android:entries="@array/pulse_bass_haptics_entries"
         android:entryValues="@array/pulse_bass_haptics_values"
         android:defaultValue="0"
-        android:dependency="lockscreen_pulse_enabled" />
-
-    <com.lineage.support.preferences.SecureSettingSwitchPreference
-        android:key="ambient_pulse_enabled"
-        android:title="@string/ambient_pulse_enabled_title"
-        android:summary="@string/ambient_pulse_enabled_summary"
-        android:defaultValue="true"
         android:dependency="lockscreen_pulse_enabled" />
 
     <com.lineage.support.preferences.SecureSettingListPreference
