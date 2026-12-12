@@ -63,6 +63,13 @@
             android:summary="@string/power_end_call_summary"
             android:persistent="false"/>
 
+        <!-- Squeeze screen edges while holding power button -->
+        <com.lineage.support.preferences.SystemSettingSwitchPreference
+            android:key="power_long_press_squeeze"
+            android:title="@string/power_long_press_squeeze_title"
+            android:summary="@string/power_long_press_squeeze_summary"
+            android:defaultValue="true" />
+
         <!-- Long press for flashlight -->
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="torch_long_press_power_gesture"

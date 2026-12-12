@@ -119,6 +119,8 @@
     <!-- Power button settings -->
     <string name="power_end_call_title">End call</string>
     <string name="power_end_call_summary">End the current call by pressing the power button</string>
+    <string name="power_long_press_squeeze_title">Squeeze effect</string>
+    <string name="power_long_press_squeeze_summary">Squeeze the screen edges while holding the power button</string>
     <string name="torch_long_press_power_gesture_title">Long press for flashlight</string>
     <string name="torch_long_press_power_gesture_desc">Activate the flashlight by long pressing the power button while the display is off</string>
     <string name="torch_long_press_power_timeout_title">Automatically turn flashlight off</string>
