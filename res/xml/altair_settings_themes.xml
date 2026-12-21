@@ -91,6 +91,16 @@
             android:key="navigation_bar_style"
             android:title="@string/theme_elements_navbar_title" />
 
+        <!-- Signal icon style -->
+        <Preference
+            android:key="signal_icons"
+            android:title="@string/theme_elements_signal_icon_title"
+            android:summary="@string/theme_elements_signal_icon_summary">
+            <intent
+                android:targetPackage="com.altair.themeinstaller"
+                android:targetClass="com.altair.themeinstaller.signal.SignalIconsActivity" />
+        </Preference>
+
     </PreferenceCategory>
 
 </PreferenceScreen>
