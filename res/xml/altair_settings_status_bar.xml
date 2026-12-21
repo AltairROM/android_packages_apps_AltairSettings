@@ -219,6 +219,16 @@
             android:entryValues="@array/status_bar_battery_style_values"
             android:defaultValue="0" />
 
+        <!-- Battery icon theme -->
+        <Preference
+            android:key="status_bar_battery_theme"
+            android:title="@string/status_bar_battery_theme_title"
+            android:summary="@string/status_bar_battery_theme_summary">
+            <intent
+                android:targetPackage="com.altair.themeinstaller"
+                android:targetClass="com.altair.themeinstaller.battery.BatteryStylesActivity" />
+        </Preference>
+
         <!-- Show battery percentage -->
         <lineageos.preference.LineageSystemSettingListPreference
             android:key="status_bar_show_battery_percent"
