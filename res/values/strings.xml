@@ -756,6 +756,7 @@
     <string name="theme_elements_signal_icon_title">Signal icon style</string>
     <string name="theme_elements_signal_icon_summary">Set custom signal icon style</string>
     <string name="theme_elements_wifi_icon_title">Wi-Fi icon style</string>
+    <string name="theme_elements_wifi_icon_summary">Set custom Wi-Fi icon style</string>
     <string name="theme_elements_navbar_title">Navigation bar style</string>
 
     <!-- Accent color dialog -->

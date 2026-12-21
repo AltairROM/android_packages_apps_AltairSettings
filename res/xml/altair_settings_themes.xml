@@ -101,6 +101,16 @@
                 android:targetClass="com.altair.themeinstaller.signal.SignalIconsActivity" />
         </Preference>
 
+        <!-- Wi-Fi icon style -->
+        <Preference
+            android:key="wifi_icons"
+            android:title="@string/theme_elements_wifi_icon_title"
+            android:summary="@string/theme_elements_wifi_icon_summary">
+            <intent
+                android:targetPackage="com.altair.themeinstaller"
+                android:targetClass="com.altair.themeinstaller.wifi.WifiIconsActivity" />
+        </Preference>
+
     </PreferenceCategory>
 
 </PreferenceScreen>
