@@ -76,9 +76,14 @@
             android:title="@string/theme_elements_icon_shape_title" />
 
         <!-- Navigation bar style -->
-        <com.altair.settings.preferences.NavigationBarStylePreference
+        <Preference
             android:key="navigation_bar_style"
-            android:title="@string/theme_elements_navbar_title" />
+            android:title="@string/theme_elements_navbar_title"
+            android:summary="@string/theme_elements_navbar_summary">
+            <intent
+                android:targetPackage="com.altair.themeinstaller"
+                android:targetClass="com.altair.themeinstaller.navbar.NavbarStylesActivity" />
+        </Preference>
 
         <!-- Signal icon style -->
         <Preference

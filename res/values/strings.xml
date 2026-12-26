@@ -758,6 +758,7 @@
     <string name="theme_elements_wifi_icon_title">Wi-Fi icon style</string>
     <string name="theme_elements_wifi_icon_summary">Set custom Wi-Fi icon style</string>
     <string name="theme_elements_navbar_title">Navigation bar style</string>
+    <string name="theme_elements_navbar_summary">Set custom navigation bar icon style</string>
 
     <!-- Accent color dialog -->
     <string name="theme_colors_reset_accent_color_title">Reset accent color</string>
