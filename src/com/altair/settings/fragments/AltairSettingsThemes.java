@@ -21,6 +21,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.SwitchPreferenceCompat;
 
+import com.altair.settings.utils.TelephonyUtils;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.internal.util.theme.MonetUtils;
 import com.android.settings.R;
@@ -42,6 +43,7 @@ public class AltairSettingsThemes extends DashboardFragment implements
     private static final String KEY_ENHANCED_COLORS = "theme_enhanced_colors";
     private static final String KEY_THEME_STYLE = "theme_color_style";
     private static final String KEY_THEME_DARK_UI_MODE = "theme_dark_ui_mode";
+    private static final String KEY_SIGNAL_ICONS = "signal_icons";
 
     private Context mContext;
     private Resources mResources;
@@ -82,6 +84,10 @@ public class AltairSettingsThemes extends DashboardFragment implements
 
         mDarkMode = findPreference(KEY_THEME_DARK_UI_MODE);
         mDarkMode.setOnPreferenceChangeListener(this);
+
+        if (!TelephonyUtils.isVoiceCapable(mContext)) {
+            prefScreen.removePreferenceRecursively(KEY_SIGNAL_ICONS);
+        }
 
         updatePreferences();
     }
@@ -160,6 +166,10 @@ public class AltairSettingsThemes extends DashboardFragment implements
                 @Override
                 public List<String> getNonIndexableKeys(Context context) {
                     List<String> keys = super.getNonIndexableKeys(context);
+
+                    if (!TelephonyUtils.isVoiceCapable(context)) {
+                        keys.add(KEY_SIGNAL_ICONS);
+                    }
 
                     return keys;
                 }
