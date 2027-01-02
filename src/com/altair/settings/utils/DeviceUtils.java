@@ -8,13 +8,22 @@ package com.altair.settings.utils;
 
 import static android.view.WindowManagerPolicyConstants.NAV_BAR_MODE_GESTURAL;
 
+import android.content.ContentResolver;
 import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
+import android.hardware.fingerprint.FingerprintManager;
+import android.hardware.fingerprint.FingerprintSensorPropertiesInternal;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
 import android.hardware.fingerprint.FingerprintManager;
+import android.os.Build;
+import android.os.SystemProperties;
 import android.os.Vibrator;
+import android.provider.Settings;
+import android.text.TextUtils;
 import android.view.Display;
 import android.view.DisplayCutout;
 import android.view.KeyCharacterMap;
@@ -193,10 +202,22 @@ public class DeviceUtils {
     }
 
     public static boolean hasFingerprint(Context context) {
+        if (!context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_FINGERPRINT)) {
+            return false;
+        }
         FingerprintManager fp = (FingerprintManager) context.getSystemService(Context.FINGERPRINT_SERVICE);
         if (fp == null || !fp.isHardwareDetected()) {
             return false;
         }
         return true;
+    }
+
+    public static boolean hasUdfps(Context context) {
+        if (!hasFingerprint(context)) {
+            return false;
+        }
+        FingerprintManager fp = context.getSystemService(FingerprintManager.class);
+        return fp.getSensorPropertiesInternal().stream()
+                .anyMatch(FingerprintSensorPropertiesInternal::isAnyUdfpsType);
     }
 }

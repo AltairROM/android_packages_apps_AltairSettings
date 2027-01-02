@@ -14,6 +14,8 @@ import android.telephony.TelephonyManager;
  */
 public class TelephonyUtils {
 
+    private static final String TAG = TelephonyUtils.class.getSimpleName();
+
     /**
      * Returns whether the device is voice-capable (meaning, it is also a phone).
      */

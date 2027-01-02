@@ -10,10 +10,10 @@ import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.ColorFilter
-import android.graphics.drawable.Drawable
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PixelFormat
+import android.graphics.drawable.Drawable
 import android.provider.Settings
 import android.util.AttributeSet
 import android.util.PathParser
